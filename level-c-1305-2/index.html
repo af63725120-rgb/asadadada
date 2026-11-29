@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level C-1305.2 · 江介市 — 低多边形介绍片</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; overflow: hidden; width: 100%; height: 100%; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #000;
+    font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif; }
+  #gl, #fx { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+
+  /* 开场标题 */
+  #title { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #eef4f8; text-shadow: 0 4px 24px rgba(4, 18, 34, .8); }
+  #title .welcome { font-size: 40px; letter-spacing: 18px; opacity: .9; margin-bottom: 10px; }
+  #title .code { font-size: 96px; font-weight: 700; letter-spacing: 6px; font-family: "Josefin Sans", "Noto Sans SC", "WenQuanYi Zen Hei", sans-serif; }
+  #title .name { font-size: 72px; font-weight: 700; letter-spacing: 40px; margin-top: 8px; padding-left: 40px; }
+  #title span.ch { display: inline-block; }
+  #title .rule { width: 520px; height: 3px; background: linear-gradient(90deg, transparent, #9cc7e0, transparent); margin: 22px 0 10px; }
+
+  /* 字幕 */
+  #sub { position: absolute; left: 0; right: 0; bottom: 92px; text-align: center; color: #f4f1ea; font-size: 42px; font-weight: 600; letter-spacing: 2px;
+    text-shadow: 0 3px 10px rgba(6, 20, 40, .95), 0 0 2px rgba(6, 20, 40, .9); }
+
+  /* 章节标签 */
+  #chapter { position: absolute; left: 80px; top: 70px; color: #d6e6ef; display: flex; align-items: center; gap: 18px; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  #chapter .idx { font-size: 26px; padding: 4px 12px; border: 2px solid #9cc7e0; color: #9cc7e0; font-weight: 700; }
+  #chapter .zh { font-size: 34px; font-weight: 700; letter-spacing: 6px; }
+  #chapter .en { font-size: 20px; letter-spacing: 6px; opacity: .7; }
+
+  /* 生存难度卡（按参考图复刻） */
+  #card { position: absolute; left: 380px; top: 300px; width: 1160px; height: 470px; }
+  #banner { position: absolute; left: 0; top: 0; width: 1050px; height: 164px; background: #3a3a3a; padding: 12px; overflow: hidden; }
+  #banner .inner { position: relative; width: 100%; height: 100%; overflow: hidden;
+    background: linear-gradient(90deg, #474747 0%, #6f6f6f 30%, #8c8c8c 62%, #767676 100%); }
+  #banner .inner::after { content: ""; position: absolute; inset: 0; opacity: .25;
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 3px, rgba(0,0,0,.06) 3px 7px); }
+  #banner .t1 { position: absolute; left: 22px; top: 2px; font-size: 68px; font-weight: 900; color: #fff; letter-spacing: 2px; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  #banner .t2 { position: absolute; left: 26px; top: 92px; font-size: 38px; font-style: italic; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  #banner .stripes { position: absolute; right: 120px; top: -10px; height: 160px; width: 300px; }
+  #banner .stripes i { position: absolute; top: 0; width: 26px; height: 160px; transform: skewX(-38deg); }
+  #badge { position: absolute; left: 820px; top: -16px; width: 340px; height: 340px; }
+  #badge .dia { position: absolute; left: 50px; top: 50px; width: 240px; height: 240px; transform: rotate(45deg); border: 12px solid #444;
+    background: radial-gradient(circle at 35% 30%, #a3a3a3, #7c7c7c 55%, #626262); box-shadow: 0 0 0 4px #8a8a8a inset, 0 10px 30px rgba(0,0,0,.45); }
+  #badge svg { position: absolute; left: 0; top: 0; width: 340px; height: 340px; }
+  #items { position: absolute; left: 44px; top: 210px; }
+  #items .it { font-size: 52px; font-weight: 800; color: #f2f2f2; margin-bottom: 18px; letter-spacing: 4px; text-shadow: 0 3px 10px rgba(0,0,0,.7); }
+  #items .it b { font-size: 36px; margin-right: 22px; position: relative; top: -6px; }
+  #wet { position: absolute; left: 12px; top: 12px; width: 1026px; height: 140px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(200,225,240,.18), rgba(255,255,255,0) 40%, rgba(160,200,225,.12)); mix-blend-mode: screen; }
+
+  /* 片尾 */
+  #end { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #e9f0f4; }
+  #end .a { font-size: 30px; letter-spacing: 14px; opacity: .75; }
+  #end .b { font-size: 88px; font-weight: 800; letter-spacing: 8px; margin: 14px 0; }
+  #end .c { font-size: 34px; letter-spacing: 6px; color: #b9d2e0; }
+  #end .d { font-size: 36px; margin-top: 60px; color: #f4f1ea; letter-spacing: 3px; }
+
+  #black { background: #000; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+
+  <div id="title" class="layer">
+    <div class="welcome">欢迎来到</div>
+    <div class="code">Level C-1305.2</div>
+    <div class="rule"></div>
+    <div class="name"><span class="ch">江</span><span class="ch">介</span><span class="ch">市</span></div>
+  </div>
+
+  <div id="chapter"><span class="idx">01</span><span class="zh">起源</span><span class="en">ORIGIN</span></div>
+
+  <div id="card" class="layer">
+    <div id="banner"><div class="inner">
+      <div class="t1">生存难度：</div>
+      <div class="t2">等级 2</div>
+      <div class="stripes"></div>
+    </div></div>
+    <div id="badge">
+      <div class="dia"></div>
+      <svg viewBox="0 0 340 340">
+        <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
+          <polygon points="170,58 226,98 206,156 134,156 114,98" stroke-width="9"/>
+        </g>
+        <text x="170" y="146" text-anchor="middle" font-size="82" fill="#fff" font-family="Arial, sans-serif">2</text>
+        <g fill="#fff">
+          <path d="M166,214 C150,186 120,168 80,160 L94,176 L76,180 L98,192 L82,198 L106,206 L94,214 L122,216 L132,228 Z"/>
+          <path d="M174,214 C190,186 220,168 260,160 L246,176 L264,180 L242,192 L258,198 L234,206 L246,214 L218,216 L208,228 Z"/>
+          <path d="M160,196 Q170,182 180,196 L176,204 L170,212 L164,204 Z"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-linecap="round">
+          <path d="M152,226 Q170,212 188,226" stroke-width="5"/>
+          <path d="M158,236 Q170,227 182,236" stroke-width="5"/>
+          <circle cx="170" cy="246" r="4" fill="#fff" stroke="none"/>
+          <path d="M126,250 A48,48 0 0 0 214,250" stroke-width="9"/>
+        </g>
+      </svg>
+    </div>
+    <div id="items">
+      <div class="it"><b>◆</b>不安全</div>
+      <div class="it"><b>◆</b>不稳定</div>
+      <div class="it"><b>◆</b>实体绝迹</div>
+    </div>
+    <div id="wet"></div>
+  </div>
+
+  <div id="end" class="layer">
+    <div class="a">BACKROOMS · LEVEL C</div>
+    <div class="b">Level C-1305.2 · 江介市</div>
+    <div class="c">生存难度：等级 2　·　不安全　·　不稳定　·　实体绝迹</div>
+    <div class="d">这里没有实体。最危险的，是你脚下的路。</div>
+  </div>
+
+  <div id="sub"></div>
+  <div id="black" class="layer"></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
