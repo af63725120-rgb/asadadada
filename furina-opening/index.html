@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾枝后室 · 开场 — 低多边形</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; overflow: hidden; width: 100%; height: 100%; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #000;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif; }
+  #gl, #fx { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+
+  #title { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f1d58e; text-shadow: 0 4px 30px rgba(40, 0, 0, .9); }
+  #title .orn { font-size: 30px; letter-spacing: 20px; color: #d8b56a; opacity: .85; }
+  #title .zh { font-size: 132px; font-weight: 800; letter-spacing: 40px; padding-left: 40px; margin: 10px 0 6px; }
+  #title .en { font-size: 30px; letter-spacing: 16px; color: #e8cf98; }
+  #title .ep { font-size: 30px; letter-spacing: 6px; color: #f4e6c4; margin-top: 34px; opacity: .9; }
+
+  #onair { position: absolute; right: 80px; top: 64px; display: flex; align-items: center; gap: 14px; color: #f4e6c4; font-size: 26px; letter-spacing: 6px; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+  #onair i { width: 18px; height: 18px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 14px #ff3b3b; display: inline-block; }
+  #show { position: absolute; left: 80px; top: 64px; color: #e8cf98; font-size: 26px; letter-spacing: 8px; text-shadow: 0 2px 8px rgba(0,0,0,.8); border-left: 4px solid #c9a454; padding-left: 16px; }
+
+  #sub { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; font-size: 44px; font-weight: 600; letter-spacing: 2px;
+    text-shadow: 0 3px 10px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  #sub .who { font-size: 32px; padding: 4px 16px; margin-right: 18px; border-radius: 6px; position: relative; top: -5px; }
+  #sub.host { color: #f6f2ea; } #sub.host .who { background: rgba(53, 80, 200, .85); color: #fff; }
+  #sub.radio { color: #ffd77a; } #sub.radio .who { background: rgba(150, 100, 20, .85); color: #fff3d0; }
+
+  #black { background: #000; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+  <div id="title" class="layer">
+    <div class="orn">✦ ━━━━ ✦ ━━━━ ✦</div>
+    <div class="zh">拾枝后室</div>
+    <div class="en">THE BACKROOMS ARCHIVE</div>
+    <div class="ep">本期 · Level C-1305.2「江介市」</div>
+  </div>
+  <div id="show">拾枝后室</div>
+  <div id="onair"><i></i>ON AIR</div>
+  <div id="sub"></div>
+  <div id="black" class="layer"></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
